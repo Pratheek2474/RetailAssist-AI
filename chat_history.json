@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "prompt": "Where should i self return my order. i am from hyderabad",
+    "response": "You can send the return to Flipkart India Pvt.Ltd, Sy no 696, Gundlapochampally Village, Medchal Mandal, ranga reddy Dist, Secunderabad-501401.",
+    "timestamp": "2026-05-22T19:48:55.820099"
+  },
+  {
+    "id": 2,
+    "prompt": "When will my upi payment be processed for refund?",
+    "response": "According to the context, for refunds taken into source accounts via UPI, your refund will reflect instantly (48hrs in case of delay).",
+    "timestamp": "2026-05-22T19:50:06.857650"
+  },
+  {
+    "id": 3,
+    "prompt": "Where should i self return my order. i am from bangalore. And which state is it in and what is the state famous for?",
+    "response": "You are from Bangalore. According to the context, there are two return processing facilities in Bangalore:\n\n1. **BangaloreSurvey Numbers 231, 232 and 233, Soukya Road, Samethanahalli Village, Anugondanahalli Hobli, Hoskote Taluk, Bangalore-560067**\n2. **BangaloreInstakart Service private limited, Anjaneya storage and warehousing, #421/1 and 43 Kacherakanahalli village, jadigenahalli, Soukya Road Hosakote Taluk, Bangalore Rural - 560067**\n\nYou can send your return to either of these addresses.\n\nBangalore is the state of Karnataka, which is famous for its:\n\n- IT industry (often referred to as the Silicon Valley of India)\n- Cuisine (known for dishes like dosas, idlis, and vadas)\n- Historical sites (such as the Bangalore Fort and the Tipu Sultan's Summer Palace)\n- Natural beauty (with numerous lakes, gardens, and parks)\n- Festivals (like the Bangalore Karaga Festival and the Dasara Festival)",
+    "timestamp": "2026-05-22T19:50:57.274567"
+  }
+]
