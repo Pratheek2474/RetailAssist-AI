@@ -23,16 +23,20 @@ Retail Assist is an AI-powered retail assistance platform designed to enhance cu
 ```bash
 Retail-Assist/
 │
-├── backend/
+├── backend/                 # FastAPI backend application
 │   ├── requirements.txt
 │   ├── main.py
+│   ├── Dockerfile           # Dockerfile for the backend service
 │   └── ...
 │
-├── frontend/
+├── frontend/                # React frontend application
 │   ├── package.json
+│   ├── Dockerfile           # Dockerfile for the frontend service
 │   └── ...
 │
-└── README.md
+├── docker-compose.yml       # Defines and runs multi-container Docker application
+├── .env.example             # Example environment variables
+└── README.md                # Project overview and documentation
 ```
 
 ---
@@ -46,101 +50,31 @@ git clone <repository-url>
 cd Retail-Assist
 ```
 
----
+### 2. Environment Variables
 
-## Backend Setup (FastAPI)
-
-Move to backend directory:
+Create a `.env` file in the root directory based on `.env.example` and fill in necessary environment variables (e.g., API keys, database connection strings).
 
 ```bash
-cd backend
+cp .env.example .env
+# Edit .env file
 ```
 
-Create a virtual environment (recommended):
+### 3. Build and Run with Docker Compose
 
-### Linux/Mac
+Ensure you have Docker and Docker Compose installed.
 
 ```bash
-python -m venv venv
-source venv/bin/activate
+docker compose up --build
 ```
 
-### Windows
+This command will:
+- Build the Docker images for both frontend and backend services.
+- Start the services defined in `docker-compose.yml`.
 
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-Install required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start FastAPI server:
-
-```bash
-uvicorn main:app --reload
-```
-
-Backend will run at:
-
-```bash
-http://localhost:8000
-```
-
-API documentation:
-
-```bash
-http://localhost:8000/docs
-```
-
----
-
-## Frontend Setup
-
-Move to frontend directory:
-
-```bash
-cd frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start frontend:
-
-```bash
-npm start
-```
-
-Frontend will run at:
-
-```bash
-http://localhost:3000
-```
-
----
-
-## Running the Full Application
-
-Start the backend:
-
-```bash
-cd backend
-uvicorn main:app --reload
-```
-
-Open a new terminal and start frontend:
-
-```bash
-cd frontend
-npm start
-```
+The application will be accessible at:
+- **Frontend**: `http://localhost:3000`
+- **Backend API**: `http://localhost:8000`
+- **Backend API Docs**: `http://localhost:8000/docs`
 
 ---
 
@@ -154,8 +88,11 @@ npm start
 **Backend**
 - FastAPI
 - Python
+- ChromaDB (Vector Database)
 
 **Other**
+- Docker
+- Docker Compose
 - REST APIs
 - AI integrations
 
