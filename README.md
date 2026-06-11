@@ -3,8 +3,8 @@
 Retail Assist is an AI-powered retail assistance platform designed to enhance customer interactions and streamline retail workflows. The project consists of:
 
 - **Frontend**: React application
-- **Backend**: FastAPI server
-- **AI/Business Logic**: Integrated APIs and processing services
+- **Services**: Python modules for AI/business logic
+- **Docker**: Containerization for deployment
 
 ---
 
@@ -20,18 +20,23 @@ Retail Assist is an AI-powered retail assistance platform designed to enhance cu
 
 ## Project Structure
 
-```bash
+```
 Retail-Assist/
 │
-├── backend/
-│   ├── requirements.txt
-│   ├── main.py
+├── services/
+│   ├── history.py
+│   ├── ingest.py
+│   ├── llm.py
 │   └── ...
 │
 ├── frontend/
-│   ├── package.json
+│   ├── public/
+│   ├── src/
 │   └── ...
 │
+├── .env-example
+├── Dockerfile
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -48,13 +53,7 @@ cd Retail-Assist
 
 ---
 
-## Backend Setup (FastAPI)
-
-Move to backend directory:
-
-```bash
-cd backend
-```
+## Services Setup (Python)
 
 Create a virtual environment (recommended):
 
@@ -76,24 +75,6 @@ Install required dependencies:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Start FastAPI server:
-
-```bash
-uvicorn main:app --reload
-```
-
-Backend will run at:
-
-```bash
-http://localhost:8000
-```
-
-API documentation:
-
-```bash
-http://localhost:8000/docs
 ```
 
 ---
@@ -126,20 +107,42 @@ http://localhost:3000
 
 ---
 
-## Running the Full Application
+## Docker Setup
 
-Start the backend:
+### Build and Run with Docker Compose
 
 ```bash
-cd backend
-uvicorn main:app --reload
+docker-compose up --build
 ```
 
-Open a new terminal and start frontend:
+This will:
+1. Build the frontend container using `frontend/Dockerfile`
+2. Build the main application using the root `Dockerfile`
+3. Start all services
+
+### Manual Docker Build
+
+**Frontend**:
+```bash
+docker build -t retail-assist-frontend -f frontend/Dockerfile .
+docker run -p 3000:3000 retail-assist-frontend
+```
+
+**Main Application**:
+```bash
+docker build -t retail-assist-app .
+docker run -p 8000:8000 retail-assist-app
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file based on `.env-example`:
 
 ```bash
-cd frontend
-npm start
+cp .env-example .env
+# Then edit .env with your actual values
 ```
 
 ---
@@ -152,12 +155,13 @@ npm start
 - CSS/Tailwind
 
 **Backend**
-- FastAPI
 - Python
+- FastAPI (implicitly used via services)
 
 **Other**
 - REST APIs
 - AI integrations
+- ChromaDB for vector storage
 
 ---
 
