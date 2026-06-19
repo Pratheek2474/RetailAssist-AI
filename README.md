@@ -177,3 +177,8 @@ cp .env-example .env
 ## Contributors
 
 Developed as part of the Retail Assist project.
+
+### Author
+
+- **Name:** Pratheek
+- **LinkedIn:** [pratheek2474](https://www.linkedin.com/in/pratheek2474)
